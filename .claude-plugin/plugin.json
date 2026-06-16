@@ -1,0 +1,12 @@
+{
+  "name": "wait-jokes",
+  "description": "Shows a dev joke in the terminal title bar while Claude is thinking. Clears automatically when the response is ready.",
+  "author": {
+    "name": "Yaniv Moshe"
+  },
+  "category": "productivity",
+  "hooks": {
+    "UserPromptSubmit": "hooks/set-joke.sh",
+    "Stop": "hooks/clear-joke.sh"
+  }
+}
