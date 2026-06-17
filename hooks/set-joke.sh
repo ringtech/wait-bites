@@ -82,7 +82,8 @@ print_terminal() {
 
 fetch_online_joke() {
   [ -z "$(command -v curl 2>/dev/null)" ] && return 1
-  local provider=$(( RANDOM % 2 ))
+  local provider
+  provider=$(( RANDOM % 2 ))
   local response joke
   if [ "$provider" -eq 0 ]; then
     response=$(curl -sf --max-time 2 \
@@ -105,13 +106,14 @@ fetch_online_joke() {
       joke=$(python3 -c "import json,sys; d=json.loads(sys.stdin.read()); print(d['setup']+' '+d['punchline'])" <<< "$response" 2>/dev/null) || return 1
     fi
   fi
-  [ -z "$joke" ] || [ "$joke" = "null" ] && return 1
+  { [ -z "$joke" ] || [ "$joke" = "null" ]; } && return 1
   echo "$joke"
 }
 
 fetch_online_fact() {
   [ -z "$(command -v curl 2>/dev/null)" ] && return 1
-  local provider=$(( RANDOM % 2 ))
+  local provider
+  provider=$(( RANDOM % 2 ))
   local response fact
   if [ "$provider" -eq 0 ]; then
     response=$(curl -sf --max-time 2 \
@@ -130,7 +132,7 @@ fetch_online_fact() {
       fact=$(python3 -c "import json,sys; print(json.loads(sys.stdin.read())['fact'])" <<< "$response" 2>/dev/null) || return 1
     fi
   fi
-  [ -z "$fact" ] || [ "$fact" = "null" ] && return 1
+  { [ -z "$fact" ] || [ "$fact" = "null" ]; } && return 1
   echo "$fact"
 }
 
