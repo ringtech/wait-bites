@@ -1,59 +1,201 @@
 #!/usr/bin/env bash
 # set-joke.sh — fired on UserPromptSubmit
-# Fetches a joke (online) or picks one from jokes.json (offline), sets terminal title bar.
+# Randomly displays a joke or fact (50/50).
+# Fetches from a random online provider with local fallback.
+# Display mode is controlled by config.sh (terminal or badge).
 
 set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 JOKES_FILE="$SCRIPT_DIR/../jokes.json"
+FACTS_FILE="$SCRIPT_DIR/../facts.json"
+
+# shellcheck source=config.sh
+source "$SCRIPT_DIR/config.sh"
 
 # --- helpers ---
 
-set_title() {
-  printf '\033]0;💭 %s\007' "$1"
+find_controlling_tty() {
+  local pid=$$
+  while [ "$pid" -gt 1 ]; do
+    local tty_name
+    tty_name=$(ps -p "$pid" -o tty= 2>/dev/null | tr -d ' ')
+    if [ -n "$tty_name" ] && [ "$tty_name" != "??" ] && [ "$tty_name" != "?" ]; then
+      echo "/dev/$tty_name"
+      return 0
+    fi
+    pid=$(ps -p "$pid" -o ppid= 2>/dev/null | tr -d ' ')
+  done
+  return 1
+}
+
+set_badge() {
+  local tty_dev encoded
+  tty_dev=$(find_controlling_tty) || return 1
+  [ -w "$tty_dev" ] || return 1
+  encoded=$(printf '💭 %s' "$1" | base64)
+  printf '\e]1337;SetBadgeFormat=%s\a' "$encoded" > "$tty_dev"
+}
+
+print_terminal() {
+  local text="$1"
+  local type="$2"  # "joke" or "fact"
+  local tty_dev
+  tty_dev=$(find_controlling_tty) || return 1
+  [ -w "$tty_dev" ] || return 1
+
+  local BOLD='\033[1m'
+  local YELLOW='\033[33m'
+  local CYAN='\033[36m'
+  local WHITE='\033[37m'
+  local RESET='\033[0m'
+
+  local border_color body_color title
+  if [ "$type" = "fact" ]; then
+    border_color="$CYAN"
+    body_color="$WHITE"
+    title="Fact"
+  else
+    border_color="$YELLOW"
+    body_color="$CYAN"
+    title="Joke"
+  fi
+
+  local width=50
+  local border
+  border=$(printf '─%.0s' $(seq 1 $width))
+
+  {
+    printf "\n${BOLD}${border_color}  ╭${border}╮${RESET}\n"
+    printf "${BOLD}${border_color}  │  ${title}$(printf '%*s' $((width - ${#title} + 2)) '')│${RESET}\n"
+    printf "${BOLD}${border_color}  │$(printf '%*s' $((width + 2)) '')│${RESET}\n"
+
+    local max_chars=$((width - 2))
+    echo "$text" | fold -s -w "$max_chars" | while IFS= read -r line; do
+      local padding=$((width - ${#line}))
+      printf "${body_color}  │  ${line}$(printf '%*s' $((padding - 2)) '')│${RESET}\n"
+    done
+
+    printf "${BOLD}${border_color}  ╰${border}╯${RESET}\n\n"
+  } > "$tty_dev"
+}
+
+fetch_online_joke() {
+  [ -z "$(command -v curl 2>/dev/null)" ] && return 1
+  local provider=$(( RANDOM % 2 ))
+  local response joke
+  if [ "$provider" -eq 0 ]; then
+    response=$(curl -sf --max-time 2 \
+      -H "Accept: application/json" \
+      "https://icanhazdadjoke.com/" 2>/dev/null) || return 1
+    if command -v jq &>/dev/null; then
+      joke=$(echo "$response" | jq -r '.joke' 2>/dev/null) || return 1
+    else
+      joke=$(python3 -c "import json,sys; print(json.loads(sys.stdin.read())['joke'])" <<< "$response" 2>/dev/null) || return 1
+    fi
+  else
+    response=$(curl -sf --max-time 2 \
+      "https://official-joke-api.appspot.com/random_joke" 2>/dev/null) || return 1
+    if command -v jq &>/dev/null; then
+      local setup punchline
+      setup=$(echo "$response" | jq -r '.setup' 2>/dev/null) || return 1
+      punchline=$(echo "$response" | jq -r '.punchline' 2>/dev/null) || return 1
+      joke="$setup $punchline"
+    else
+      joke=$(python3 -c "import json,sys; d=json.loads(sys.stdin.read()); print(d['setup']+' '+d['punchline'])" <<< "$response" 2>/dev/null) || return 1
+    fi
+  fi
+  [ -z "$joke" ] || [ "$joke" = "null" ] && return 1
+  echo "$joke"
+}
+
+fetch_online_fact() {
+  [ -z "$(command -v curl 2>/dev/null)" ] && return 1
+  local provider=$(( RANDOM % 2 ))
+  local response fact
+  if [ "$provider" -eq 0 ]; then
+    response=$(curl -sf --max-time 2 \
+      "https://uselessfacts.jsph.pl/api/v2/facts/random?language=en" 2>/dev/null) || return 1
+    if command -v jq &>/dev/null; then
+      fact=$(echo "$response" | jq -r '.text' 2>/dev/null) || return 1
+    else
+      fact=$(python3 -c "import json,sys; print(json.loads(sys.stdin.read())['text'])" <<< "$response" 2>/dev/null) || return 1
+    fi
+  else
+    response=$(curl -sf --max-time 2 \
+      "https://catfact.ninja/fact" 2>/dev/null) || return 1
+    if command -v jq &>/dev/null; then
+      fact=$(echo "$response" | jq -r '.fact' 2>/dev/null) || return 1
+    else
+      fact=$(python3 -c "import json,sys; print(json.loads(sys.stdin.read())['fact'])" <<< "$response" 2>/dev/null) || return 1
+    fi
+  fi
+  [ -z "$fact" ] || [ "$fact" = "null" ] && return 1
+  echo "$fact"
 }
 
 pick_local_joke() {
+  [ -f "$JOKES_FILE" ] || return 1
   if command -v jq &>/dev/null; then
-    count=$(jq 'length' "$JOKES_FILE")
+    local count idx setup punchline
+    count=$(jq 'length' "$JOKES_FILE") || return 1
+    [ "$count" -eq 0 ] && return 1
     idx=$((RANDOM % count))
-    setup=$(jq -r ".[$idx].setup" "$JOKES_FILE")
-    punchline=$(jq -r ".[$idx].punchline" "$JOKES_FILE")
+    setup=$(jq -r ".[$idx].setup" "$JOKES_FILE") || return 1
+    punchline=$(jq -r ".[$idx].punchline" "$JOKES_FILE") || return 1
     echo "$setup $punchline"
   else
     python3 - "$JOKES_FILE" <<'EOF'
 import json, sys, random
 data = json.load(open(sys.argv[1]))
+if not data: sys.exit(1)
 j = random.choice(data)
 print(j["setup"] + " " + j["punchline"])
 EOF
   fi
 }
 
+pick_local_fact() {
+  [ -f "$FACTS_FILE" ] || return 1
+  if command -v jq &>/dev/null; then
+    local count idx
+    count=$(jq 'length' "$FACTS_FILE") || return 1
+    [ "$count" -eq 0 ] && return 1
+    idx=$((RANDOM % count))
+    jq -r ".[$idx]" "$FACTS_FILE" || return 1
+  else
+    python3 - "$FACTS_FILE" <<'EOF'
+import json, sys, random
+data = json.load(open(sys.argv[1]))
+if not data: sys.exit(1)
+print(random.choice(data))
+EOF
+  fi
+}
+
 # --- main ---
 
-# Try fetching from icanhazdadjoke.com (2s timeout, accepts JSON)
-joke=""
-if command -v curl &>/dev/null; then
-  response=$(curl -sf --max-time 2 \
-    -H "Accept: application/json" \
-    "https://icanhazdadjoke.com/" 2>/dev/null || true)
+# 50/50 coin flip: joke or fact
+type="joke"
+[ $(( RANDOM % 2 )) -eq 0 ] && type="fact"
 
-  if [ -n "$response" ]; then
-    if command -v jq &>/dev/null; then
-      joke=$(echo "$response" | jq -r '.joke' 2>/dev/null || true)
-    else
-      joke=$(python3 -c "import json,sys; print(json.loads(sys.stdin.read())['joke'])" <<< "$response" 2>/dev/null || true)
-    fi
+content=""
+if [ "$type" = "joke" ]; then
+  content=$(fetch_online_joke 2>/dev/null || true)
+  if [ -z "$content" ]; then
+    content=$(pick_local_joke 2>/dev/null || true)
+  fi
+else
+  content=$(fetch_online_fact 2>/dev/null || true)
+  if [ -z "$content" ]; then
+    content=$(pick_local_fact 2>/dev/null || true)
   fi
 fi
 
-# Fall back to local list if online fetch failed
-if [ -z "$joke" ] || [ "$joke" = "null" ]; then
-  joke=$(pick_local_joke 2>/dev/null || true)
-fi
+[ -z "$content" ] && exit 0
 
-# Set title (silently do nothing if no joke could be retrieved)
-if [ -n "$joke" ]; then
-  set_title "$joke"
+if [ "${DISPLAY_MODE:-terminal}" = "badge" ]; then
+  set_badge "$content"
+else
+  print_terminal "$content" "$type"
 fi
