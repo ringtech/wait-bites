@@ -212,6 +212,7 @@ AGE=$(( NOW - LAST ))
 
 if [ "$AGE" -gt 86400 ]; then
   (
+    set +euo pipefail
     # Fetch N entries from a provider, print one per line
     _fetch_jokes_provider() {
       local n="$1" provider="$2" out="" i=0
@@ -264,12 +265,14 @@ $(_fetch_jokes_provider 20 0 || true)
 $(_fetch_jokes_provider 20 1 || true)"
 
     if [ -n "$(echo "$new_jokes" | tr -d '[:space:]')" ] && command -v jq &>/dev/null; then
-      existing="[]"
-      [ -f "$JOKES_FILE" ] && existing=$(cat "$JOKES_FILE" 2>/dev/null || echo "[]")
-      python3 - "$JOKES_FILE" "$existing" <<PYEOF
+      python3 - "$JOKES_FILE" <<PYEOF
 import json, sys
 
-existing = json.loads(sys.argv[2]) if sys.argv[2] else []
+try:
+    existing = json.load(open(sys.argv[1]))
+except Exception:
+    existing = []
+
 new_lines = """$new_jokes""".strip().splitlines()
 new_entries = [{"setup": l, "punchline": ""} for l in new_lines if l.strip()]
 
