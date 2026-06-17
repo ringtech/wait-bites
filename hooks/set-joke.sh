@@ -201,3 +201,124 @@ if [ "${DISPLAY_MODE:-terminal}" = "badge" ]; then
 else
   print_terminal "$content" "$type"
 fi
+
+# --- auto-refresh ---
+
+LAST_REFRESH_FILE="$SCRIPT_DIR/../.last_refresh"
+NOW=$(date +%s)
+LAST=0
+[ -f "$LAST_REFRESH_FILE" ] && LAST=$(cat "$LAST_REFRESH_FILE" 2>/dev/null || echo 0)
+AGE=$(( NOW - LAST ))
+
+if [ "$AGE" -gt 86400 ]; then
+  (
+    # Fetch N entries from a provider, print one per line
+    _fetch_jokes_provider() {
+      local n="$1" provider="$2" out="" i=0
+      while [ $i -lt "$n" ]; do
+        local item
+        item=$(
+          if [ "$provider" -eq 0 ]; then
+            local r
+            r=$(curl -sf --max-time 2 -H "Accept: application/json" "https://icanhazdadjoke.com/" 2>/dev/null) || true
+            [ -n "$r" ] && echo "$r" | jq -r '.joke' 2>/dev/null || true
+          else
+            local r
+            r=$(curl -sf --max-time 2 "https://official-joke-api.appspot.com/random_joke" 2>/dev/null) || true
+            [ -n "$r" ] && echo "$r" | jq -r '"\(.setup) \(.punchline)"' 2>/dev/null || true
+          fi
+        ) || true
+        [ -n "$item" ] && [ "$item" != "null" ] && out="$out
+$item"
+        i=$(( i + 1 ))
+      done
+      echo "$out"
+    }
+
+    _fetch_facts_provider() {
+      local n="$1" provider="$2" out="" i=0
+      while [ $i -lt "$n" ]; do
+        local item
+        item=$(
+          if [ "$provider" -eq 0 ]; then
+            local r
+            r=$(curl -sf --max-time 2 "https://uselessfacts.jsph.pl/api/v2/facts/random?language=en" 2>/dev/null) || true
+            [ -n "$r" ] && echo "$r" | jq -r '.text' 2>/dev/null || true
+          else
+            local r
+            r=$(curl -sf --max-time 2 "https://catfact.ninja/fact" 2>/dev/null) || true
+            [ -n "$r" ] && echo "$r" | jq -r '.fact' 2>/dev/null || true
+          fi
+        ) || true
+        [ -n "$item" ] && [ "$item" != "null" ] && out="$out
+$item"
+        i=$(( i + 1 ))
+      done
+      echo "$out"
+    }
+
+    # Refresh jokes.json
+    new_jokes=""
+    new_jokes="$new_jokes
+$(_fetch_jokes_provider 20 0 || true)
+$(_fetch_jokes_provider 20 1 || true)"
+
+    if [ -n "$(echo "$new_jokes" | tr -d '[:space:]')" ] && command -v jq &>/dev/null; then
+      existing="[]"
+      [ -f "$JOKES_FILE" ] && existing=$(cat "$JOKES_FILE" 2>/dev/null || echo "[]")
+      python3 - "$JOKES_FILE" "$existing" <<PYEOF
+import json, sys
+
+existing = json.loads(sys.argv[2]) if sys.argv[2] else []
+new_lines = """$new_jokes""".strip().splitlines()
+new_entries = [{"setup": l, "punchline": ""} for l in new_lines if l.strip()]
+
+seen = set()
+merged = []
+for e in new_entries + existing:
+    key = e.get("setup","") + e.get("punchline","")
+    if key and key not in seen:
+        seen.add(key)
+        merged.append(e)
+
+merged = merged[:100]
+with open(sys.argv[1], "w") as f:
+    json.dump(merged, f, indent=2)
+PYEOF
+    fi
+
+    # Refresh facts.json
+    new_facts=""
+    new_facts="$new_facts
+$(_fetch_facts_provider 20 0 || true)
+$(_fetch_facts_provider 20 1 || true)"
+
+    if [ -n "$(echo "$new_facts" | tr -d '[:space:]')" ]; then
+      python3 - "$FACTS_FILE" <<PYEOF
+import json, sys
+
+try:
+    existing = json.load(open(sys.argv[1]))
+except Exception:
+    existing = []
+
+new_lines = """$new_facts""".strip().splitlines()
+new_entries = [l.strip() for l in new_lines if l.strip()]
+
+seen = set()
+merged = []
+for e in new_entries + existing:
+    if e and e not in seen:
+        seen.add(e)
+        merged.append(e)
+
+merged = merged[:100]
+with open(sys.argv[1], "w") as f:
+    json.dump(merged, f, indent=2)
+PYEOF
+    fi
+
+    date +%s > "$LAST_REFRESH_FILE"
+  ) &>/dev/null &
+  disown 2>/dev/null || true
+fi
