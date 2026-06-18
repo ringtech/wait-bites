@@ -53,11 +53,11 @@ print_terminal() {
   local border_color body_color title
   if [ "$type" = "fact" ]; then
     border_color="$CYAN"
-    body_color="$WHITE"
+    body_color="$CYAN"
     title="Fact"
   else
     border_color="$YELLOW"
-    body_color="$CYAN"
+    body_color="$YELLOW"
     title="Joke"
   fi
 
@@ -66,9 +66,8 @@ print_terminal() {
   border=$(printf '─%.0s' $(seq 1 $width))
 
   {
-    printf "\n${BOLD}${border_color}  ╭${border}╮${RESET}\n"
-    printf "${BOLD}${border_color}  │  ${title}$(printf '%*s' $((width - ${#title} + 2)) '')│${RESET}\n"
-    printf "${BOLD}${border_color}  │$(printf '%*s' $((width + 2)) '')│${RESET}\n"
+    printf "\n\n\n\n${BOLD}${border_color}  ╭${border}╮${RESET}\n"
+    printf "${BOLD}${border_color}  │  ${title}:$(printf '%*s' $((width - ${#title} - 3)) '')│${RESET}\n"
 
     local max_chars=$((width - 2))
     echo "$text" | fold -s -w "$max_chars" | while IFS= read -r line; do
@@ -76,7 +75,7 @@ print_terminal() {
       printf "${body_color}  │  ${line}$(printf '%*s' $((padding - 2)) '')│${RESET}\n"
     done
 
-    printf "${BOLD}${border_color}  ╰${border}╯${RESET}\n\n"
+    printf "${BOLD}${border_color}  ╰${border}╯${RESET}\n\n\n\n\n\n\n\n\n\n"
   } > "$tty_dev"
 }
 
