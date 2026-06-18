@@ -213,6 +213,7 @@ AGE=$(( NOW - LAST ))
 if [ "$AGE" -gt 86400 ]; then
   (
     set +euo pipefail
+    _refresh_ok=0
     # Fetch N entries from a provider, print one per line
     _fetch_jokes_provider() {
       local n="$1" provider="$2" out="" i=0
@@ -265,7 +266,9 @@ $(_fetch_jokes_provider 20 0 || true)
 $(_fetch_jokes_provider 20 1 || true)"
 
     if [ -n "$(echo "$new_jokes" | tr -d '[:space:]')" ] && command -v jq &>/dev/null; then
-      python3 - "$JOKES_FILE" <<PYEOF
+      _tmp_jokes=$(mktemp)
+      printf '%s' "$new_jokes" > "$_tmp_jokes"
+      python3 - "$JOKES_FILE" "$_tmp_jokes" <<'PYEOF'
 import json, sys
 
 try:
@@ -273,7 +276,7 @@ try:
 except Exception:
     existing = []
 
-new_lines = """$new_jokes""".strip().splitlines()
+new_lines = open(sys.argv[2]).read().strip().splitlines()
 new_entries = [{"setup": l, "punchline": ""} for l in new_lines if l.strip()]
 
 seen = set()
@@ -288,6 +291,8 @@ merged = merged[:100]
 with open(sys.argv[1], "w") as f:
     json.dump(merged, f, indent=2)
 PYEOF
+      rm -f "$_tmp_jokes"
+      _refresh_ok=1
     fi
 
     # Refresh facts.json
@@ -297,7 +302,9 @@ $(_fetch_facts_provider 20 0 || true)
 $(_fetch_facts_provider 20 1 || true)"
 
     if [ -n "$(echo "$new_facts" | tr -d '[:space:]')" ]; then
-      python3 - "$FACTS_FILE" <<PYEOF
+      _tmp_facts=$(mktemp)
+      printf '%s' "$new_facts" > "$_tmp_facts"
+      python3 - "$FACTS_FILE" "$_tmp_facts" <<'PYEOF'
 import json, sys
 
 try:
@@ -305,7 +312,7 @@ try:
 except Exception:
     existing = []
 
-new_lines = """$new_facts""".strip().splitlines()
+new_lines = open(sys.argv[2]).read().strip().splitlines()
 new_entries = [l.strip() for l in new_lines if l.strip()]
 
 seen = set()
@@ -319,9 +326,11 @@ merged = merged[:100]
 with open(sys.argv[1], "w") as f:
     json.dump(merged, f, indent=2)
 PYEOF
+      rm -f "$_tmp_facts"
+      _refresh_ok=1
     fi
 
-    date +%s > "$LAST_REFRESH_FILE"
+    [ "${_refresh_ok:-0}" = "1" ] && date +%s > "$LAST_REFRESH_FILE"
   ) &>/dev/null &
   disown 2>/dev/null || true
 fi
