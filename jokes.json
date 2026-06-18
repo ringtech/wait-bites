@@ -1,32 +1,402 @@
 [
-  { "setup": "Why do programmers prefer dark mode?", "punchline": "Because light attracts bugs." },
-  { "setup": "How many programmers does it take to change a light bulb?", "punchline": "None. That's a hardware problem." },
-  { "setup": "Why do Java developers wear glasses?", "punchline": "Because they don't C#." },
-  { "setup": "A SQL query walks into a bar, walks up to two tables and asks...", "punchline": "Can I join you?" },
-  { "setup": "Why did the programmer quit his job?", "punchline": "Because he didn't get arrays." },
-  { "setup": "What's a computer's favourite snack?", "punchline": "Microchips." },
-  { "setup": "Why was the JavaScript developer sad?", "punchline": "Because he didn't know how to null his feelings." },
-  { "setup": "What do you call a programmer from Finland?", "punchline": "Nerdic." },
-  { "setup": "Why did the developer go broke?", "punchline": "Because he used up all his cache." },
-  { "setup": "What's the object-oriented way to become wealthy?", "punchline": "Inheritance." },
-  { "setup": "Why do programmers always mix up Halloween and Christmas?", "punchline": "Because Oct 31 == Dec 25." },
-  { "setup": "Why do programmers never get lonely?", "punchline": "Because they're always in a relationship with their code." },
-  { "setup": "Why did the git commit go to therapy?", "punchline": "Too many unresolved conflicts." },
-  { "setup": "How do you comfort a JavaScript bug?", "punchline": "You console it." },
-  { "setup": "What's a programmer's favourite hangout place?", "punchline": "Foo Bar." },
-  { "setup": "Why don't programmers like nature?", "punchline": "It has too many bugs." },
-  { "setup": "What do you call a bear with no teeth?", "punchline": "A gummy bear — same as an API with no auth." },
-  { "setup": "Why did the developer get fired from the keyboard factory?", "punchline": "He wasn't putting in enough shifts." },
-  { "setup": "Why do Python programmers wear glasses?", "punchline": "Because they can't C." },
-  { "setup": "What's the best thing about a Boolean?", "punchline": "Even if you're wrong, you're only off by a bit." },
-  { "setup": "Why did the function break up with the variable?", "punchline": "There were too many side effects." },
-  { "setup": "What do you call 8 hobbits?", "punchline": "A hobbyte." },
-  { "setup": "Why do backend devs make poor dancers?", "punchline": "They always wait for a response." },
-  { "setup": "Why was the CSS developer always late?", "punchline": "He kept getting lost in the margins." },
-  { "setup": "What's a developer's favourite kind of music?", "punchline": "Algo-rhythm." },
-  { "setup": "I would tell you a UDP joke,", "punchline": "but you might not get it." },
-  { "setup": "Why did the recursive function go to therapy?", "punchline": "It couldn't stop calling itself." },
-  { "setup": "What do you call a programmer who doesn't comment their code?", "punchline": "A mystery novelist." },
-  { "setup": "Why was the Stack Overflow answer so popular?", "punchline": "It had the highest score and still didn't answer the question." },
-  { "setup": "What's the difference between a developer and a pizza?", "punchline": "A pizza can feed a family of four." }
+  {
+    "setup": "How did the hipster burn the roof of his mouth? He ate the pizza before it was cool.",
+    "punchline": ""
+  },
+  {
+    "setup": "How come the stadium got hot after the game? Because all of the fans left.",
+    "punchline": ""
+  },
+  {
+    "setup": "Where does Napoleon keep his armies? In his sleevies.",
+    "punchline": ""
+  },
+  {
+    "setup": "What do you call a cow on a trampoline? A milk shake!",
+    "punchline": ""
+  },
+  {
+    "setup": "Two parrots are sitting on a perch. One turns to the other and asks, \"do you smell fish?\"",
+    "punchline": ""
+  },
+  {
+    "setup": "I\u2019ve got this disease where I can\u2019t stop making airport puns. The doctor says it terminal.",
+    "punchline": ""
+  },
+  {
+    "setup": "Did you hear that David lost his ID in prague? Now we just have to call him Dav.",
+    "punchline": ""
+  },
+  {
+    "setup": "What did one wall say to the other wall? I'll meet you at the corner!",
+    "punchline": ""
+  },
+  {
+    "setup": "Two fish are in a tank, one turns to the other and says, \"how do you drive this thing?\"",
+    "punchline": ""
+  },
+  {
+    "setup": "My boss told me to attach two pieces of wood together... I totally nailed it!",
+    "punchline": ""
+  },
+  {
+    "setup": "What do you call a bee that lives in America? A USB.",
+    "punchline": ""
+  },
+  {
+    "setup": "Why did the A go to the bathroom and come out as an E? Because he had a vowel movement.",
+    "punchline": ""
+  },
+  {
+    "setup": "My son is studying to be a surgeon, I just hope he makes the cut.",
+    "punchline": ""
+  },
+  {
+    "setup": "What\u2019s the advantage of living in Switzerland? Well, the flag is a big plus.",
+    "punchline": ""
+  },
+  {
+    "setup": "Why are fish easy to weigh? Because they have their own scales.",
+    "punchline": ""
+  },
+  {
+    "setup": "What\u2019s the longest word in the dictionary? Smiles. Because there\u2019s a mile between the two S\u2019s.",
+    "punchline": ""
+  },
+  {
+    "setup": "Did you hear about the campsite that got visited by Bigfoot? It got in tents.",
+    "punchline": ""
+  },
+  {
+    "setup": "I've got a joke about vegetables for you... but it's a bit corny.",
+    "punchline": ""
+  },
+  {
+    "setup": "How do you find Will Smith in the snow?  Look for fresh prints.",
+    "punchline": ""
+  },
+  {
+    "setup": "What do you call your friend who stands in a hole? Phil.",
+    "punchline": ""
+  },
+  {
+    "setup": "Want to hear a joke about a piece of paper? Never mind...it's tearable",
+    "punchline": ""
+  },
+  {
+    "setup": "How does a dyslexic poet write? Inverse.",
+    "punchline": ""
+  },
+  {
+    "setup": "What happens to a frog's car when it breaks down? It gets toad away",
+    "punchline": ""
+  },
+  {
+    "setup": "I was gonna tell you a joke about UDP... ...but you might not get it.",
+    "punchline": ""
+  },
+  {
+    "setup": "What do you get when you cross a bee and a sheep? A bah-humbug.",
+    "punchline": ""
+  },
+  {
+    "setup": "Did you hear about the Viking who was reincarnated? He was Bjorn again",
+    "punchline": ""
+  },
+  {
+    "setup": "Why was the JavaScript developer sad? He didn't know how to null his feelings.",
+    "punchline": ""
+  },
+  {
+    "setup": "I had a dream that I was a muffler last night. I woke up exhausted!",
+    "punchline": ""
+  },
+  {
+    "setup": "What do you call someone with no nose? Nobody knows.",
+    "punchline": ""
+  },
+  {
+    "setup": "['hip', 'hip'] (hip hip array)",
+    "punchline": ""
+  },
+  {
+    "setup": "What do you call a belt made out of watches? A waist of time.",
+    "punchline": ""
+  },
+  {
+    "setup": "How many bones are in the human hand? A handful of them.",
+    "punchline": ""
+  },
+  {
+    "setup": "Did you hear about the cow who jumped over the barbed wire fence? It was udder destruction.",
+    "punchline": ""
+  },
+  {
+    "setup": "Why do bananas have to put on sunscreen before they go to the beach? Because they might peel!",
+    "punchline": ""
+  },
+  {
+    "setup": "Did you know that protons have mass? I didn't even know they were catholic.",
+    "punchline": ""
+  },
+  {
+    "setup": "What did the janitor say when he jumped out of the closet? Supplies!",
+    "punchline": ""
+  },
+  {
+    "setup": "Have you ever heard of a music group called Cellophane? They mostly wrap.",
+    "punchline": ""
+  },
+  {
+    "setup": "What is a witch's favorite subject in school? Spelling!",
+    "punchline": ""
+  },
+  {
+    "setup": "This is my step ladder. I never knew my real ladder.",
+    "punchline": ""
+  },
+  {
+    "setup": "How much does a hipster weigh? An instagram.",
+    "punchline": ""
+  },
+  {
+    "setup": "I've been trying to come up with a dad joke about momentum . . . but I just can't seem to get it going.",
+    "punchline": ""
+  },
+  {
+    "setup": "Chances are if you' ve seen one shopping center, you've seen a mall.",
+    "punchline": ""
+  },
+  {
+    "setup": "What did the pirate say on his 80th birthday? Aye Matey!",
+    "punchline": ""
+  },
+  {
+    "setup": "Two silk worms had a race. They ended up in a tie.",
+    "punchline": ""
+  },
+  {
+    "setup": "What do you call a sheep with no legs? A cloud.",
+    "punchline": ""
+  },
+  {
+    "setup": "To the guy who invented zero... thanks for nothing.",
+    "punchline": ""
+  },
+  {
+    "setup": "How do the trees get on the internet? They log on.",
+    "punchline": ""
+  },
+  {
+    "setup": "What did the late tomato say to the early tomato? I\u2019ll ketch up",
+    "punchline": ""
+  },
+  {
+    "setup": "Egyptians claimed to invent the guitar, but they were such lyres.\ufeff",
+    "punchline": ""
+  },
+  {
+    "setup": "How do you steal a coat? You jacket.",
+    "punchline": ""
+  },
+  {
+    "setup": "Did you hear about the cheese who saved the world? It was Legend-dairy!",
+    "punchline": ""
+  },
+  {
+    "setup": "What do you call a group of killer whales playing instruments? An Orca-stra.",
+    "punchline": ""
+  },
+  {
+    "setup": "I applied to be a doorman but didn't get the job due to lack of experience. That surprised me, I thought it was an entry level position.",
+    "punchline": ""
+  },
+  {
+    "setup": "Why did the tomato blush? Because it saw the salad dressing.",
+    "punchline": ""
+  },
+  {
+    "setup": "Have you ever seen fruit preserves being made? It's jarring.",
+    "punchline": ""
+  },
+  {
+    "setup": "Why didn't the number 4 get into the nightclub? Because he is 2 square.",
+    "punchline": ""
+  },
+  {
+    "setup": "Why did Sweden start painting barcodes on the sides of their battleships? So they could Scandinavian.",
+    "punchline": ""
+  },
+  {
+    "setup": "It was so cold yesterday my computer froze. My own fault though, I left too many windows open.",
+    "punchline": ""
+  },
+  {
+    "setup": "What do vegetarian zombies eat? Grrrrrainnnnnssss.",
+    "punchline": ""
+  },
+  {
+    "setup": "Do you know where you can get chicken broth in bulk? The stock market.",
+    "punchline": ""
+  },
+  {
+    "setup": "Don't look at the eclipse through a colander. You'll strain your eyes.",
+    "punchline": ""
+  },
+  {
+    "setup": "Did you hear about the runner who was criticized? He just took it in stride",
+    "punchline": ""
+  },
+  {
+    "setup": "How many tickles does it take to tickle an octopus? Ten-tickles!",
+    "punchline": ""
+  },
+  {
+    "setup": "Dad, can you put my shoes on? I don't think they'll fit me.",
+    "punchline": ""
+  },
+  {
+    "setup": "Why don't programmers like nature? There's too many bugs.",
+    "punchline": ""
+  },
+  {
+    "setup": "Bad at golf? Join the club.",
+    "punchline": ""
+  },
+  {
+    "setup": "What kind of dog lives in a particle accelerator? A Fermilabrador Retriever.",
+    "punchline": ""
+  },
+  {
+    "setup": "Why would a guitarist become a good programmer? He's adept at riffing in C#.",
+    "punchline": ""
+  },
+  {
+    "setup": "Why did the burglar hang his mugshot on the wall? To prove that he was framed!",
+    "punchline": ""
+  },
+  {
+    "setup": "A DHCP packet walks into a bar and asks for a beer. Bartender says, \"here, but I\u2019ll need that back in an hour!\"",
+    "punchline": ""
+  },
+  {
+    "setup": "Where do young cows eat lunch? In the calf-ateria.",
+    "punchline": ""
+  },
+  {
+    "setup": "Why did the developer break up with their keyboard? It just wasn't their type anymore.",
+    "punchline": ""
+  },
+  {
+    "setup": "What do you call a thieving alligator? A crookodile!",
+    "punchline": ""
+  },
+  {
+    "setup": "Why are \u201cDad Jokes\u201d so good? Because the punchline is apparent.",
+    "punchline": ""
+  },
+  {
+    "setup": "What do you call a dad that has fallen through the ice? A Popsicle.",
+    "punchline": ""
+  },
+  {
+    "setup": "Why do chicken coops only have two doors? Because if they had four, they would be chicken sedans",
+    "punchline": ""
+  },
+  {
+    "setup": "What do you call a fake noodle? An impasta.",
+    "punchline": ""
+  },
+  {
+    "setup": "Why do programmers prefer dark mode?",
+    "punchline": "Because light attracts bugs."
+  },
+  {
+    "setup": "How many programmers does it take to change a light bulb?",
+    "punchline": "None. That's a hardware problem."
+  },
+  {
+    "setup": "Why do Java developers wear glasses?",
+    "punchline": "Because they don't C#."
+  },
+  {
+    "setup": "A SQL query walks into a bar, walks up to two tables and asks...",
+    "punchline": "Can I join you?"
+  },
+  {
+    "setup": "Why did the programmer quit his job?",
+    "punchline": "Because he didn't get arrays."
+  },
+  {
+    "setup": "What's a computer's favourite snack?",
+    "punchline": "Microchips."
+  },
+  {
+    "setup": "Why was the JavaScript developer sad?",
+    "punchline": "Because he didn't know how to null his feelings."
+  },
+  {
+    "setup": "What do you call a programmer from Finland?",
+    "punchline": "Nerdic."
+  },
+  {
+    "setup": "Why did the developer go broke?",
+    "punchline": "Because he used up all his cache."
+  },
+  {
+    "setup": "What's the object-oriented way to become wealthy?",
+    "punchline": "Inheritance."
+  },
+  {
+    "setup": "Why do programmers always mix up Halloween and Christmas?",
+    "punchline": "Because Oct 31 == Dec 25."
+  },
+  {
+    "setup": "Why do programmers never get lonely?",
+    "punchline": "Because they're always in a relationship with their code."
+  },
+  {
+    "setup": "Why did the git commit go to therapy?",
+    "punchline": "Too many unresolved conflicts."
+  },
+  {
+    "setup": "How do you comfort a JavaScript bug?",
+    "punchline": "You console it."
+  },
+  {
+    "setup": "What's a programmer's favourite hangout place?",
+    "punchline": "Foo Bar."
+  },
+  {
+    "setup": "Why don't programmers like nature?",
+    "punchline": "It has too many bugs."
+  },
+  {
+    "setup": "What do you call a bear with no teeth?",
+    "punchline": "A gummy bear \u2014 same as an API with no auth."
+  },
+  {
+    "setup": "Why did the developer get fired from the keyboard factory?",
+    "punchline": "He wasn't putting in enough shifts."
+  },
+  {
+    "setup": "Why do Python programmers wear glasses?",
+    "punchline": "Because they can't C."
+  },
+  {
+    "setup": "What's the best thing about a Boolean?",
+    "punchline": "Even if you're wrong, you're only off by a bit."
+  },
+  {
+    "setup": "Why did the function break up with the variable?",
+    "punchline": "There were too many side effects."
+  },
+  {
+    "setup": "What do you call 8 hobbits?",
+    "punchline": "A hobbyte."
+  },
+  {
+    "setup": "Why do backend devs make poor dancers?",
+    "punchline": "They always wait for a response."
+  }
 ]
