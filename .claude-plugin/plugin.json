@@ -1,8 +1,11 @@
 {
-  "name": "wait-jokes",
-  "description": "Shows a dev joke in the terminal title bar while Claude is thinking. Clears automatically when the response is ready.",
+  "name": "wait-bites",
+  "version": "1.0.0",
+  "description": "Shows a joke or fun fact while Claude is thinking. Clears automatically when the response is ready.",
   "author": {
-    "name": "Yaniv Moshe"
+    "name": "Yaniv Moshe",
+    "email": "ringtech@gmail.com"
   },
-  "category": "productivity"
+  "category": "productivity",
+  "homepage": "https://github.com/ringtech/wait-bites"
 }
