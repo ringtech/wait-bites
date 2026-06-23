@@ -7,7 +7,7 @@
 set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-JOKES_FILE="$SCRIPT_DIR/../bites.json"
+JOKES_FILE="$SCRIPT_DIR/../jokes.json"
 FACTS_FILE="$SCRIPT_DIR/../facts.json"
 
 # shellcheck source=config.sh
@@ -258,7 +258,7 @@ $item"
       echo "$out"
     }
 
-    # Refresh bites.json
+    # Refresh jokes.json
     new_jokes=""
     new_jokes="$new_jokes
 $(_fetch_jokes_provider 20 0 || true)
