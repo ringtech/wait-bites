@@ -1,29 +1,39 @@
-# wait-jokes
+# wait-bites
 
-A Claude Code plugin that shows a dev joke in your terminal title bar while Claude thinks — and clears it automatically when the response is ready.
+A Claude Code plugin that shows a random joke or fun fact while Claude thinks — and clears automatically when the response is ready.
 
 ## What it does
 
 1. You send a message to Claude Code
-2. Your terminal title bar shows: `💭 Why do programmers prefer dark mode? Light attracts bugs.`
-3. Claude's response streams in the terminal as normal
-4. Claude finishes → title bar clears
+2. A styled box appears in your terminal with a joke (yellow) or fact (cyan)
+3. Claude's response streams in below
+4. Claude finishes → box scrolls away
 
 ## Installation
 
-```
-/plugin install wait-jokes@<marketplace>
-```
+    /plugin marketplace add ringtech/wait-bites
+    /plugin install wait-bites@ringtech
 
-## Joke source
+To uninstall:
 
-- **Online:** fetches a fresh joke from [icanhazdadjoke.com](https://icanhazdadjoke.com) (2s timeout)
-- **Offline / slow connection:** picks randomly from 30 bundled dev jokes
+    /plugin uninstall wait-bites@ringtech
+
+## Content sources
+
+### Jokes
+- **Online:** randomly picks from [icanhazdadjoke.com](https://icanhazdadjoke.com) or [official-joke-api.appspot.com](https://official-joke-api.appspot.com) (2s timeout)
+- **Offline:** picks from bundled `bites.json`
+
+### Facts
+- **Online:** randomly picks from [uselessfacts.jsph.pl](https://uselessfacts.jsph.pl) or [catfact.ninja](https://catfact.ninja) (2s timeout)
+- **Offline:** picks from bundled `facts.json`
+
+Local files auto-refresh from all providers in the background every 24h.
 
 ## Requirements
 
-- macOS Terminal, iTerm2, or any Linux terminal supporting xterm OSC title sequences
-- `bash`, `curl` (for online jokes), `jq` or `python3` (for JSON parsing)
+- macOS Terminal, iTerm2, or any Linux terminal supporting ANSI escape sequences
+- `bash`, `curl` (for online content), `jq` or `python3` (for JSON parsing)
 
 ## License
 
