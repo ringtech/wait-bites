@@ -1,0 +1,12 @@
+{
+  "name": "ringtech",
+  "description": "Plugins by ringtech",
+  "owner": { "name": "ringtech" },
+  "plugins": [
+    {
+      "name": "wait-bites",
+      "source": ".",
+      "description": "Shows a joke or fun fact while Claude thinks. Clears when the response is ready."
+    }
+  ]
+}
