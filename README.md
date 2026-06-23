@@ -30,6 +30,18 @@ To uninstall:
 
 Local files auto-refresh from all providers in the background every 24h.
 
+## Configuration
+
+The display mode is controlled by `hooks/config.sh`:
+
+```sh
+DISPLAY_MODE="terminal"  # default: inline ANSI box in terminal
+# DISPLAY_MODE="badge"   # iTerm2 badge overlay (iTerm2 only)
+```
+
+- **`terminal`** (default) — draws a bordered joke/fact box directly in the terminal using ANSI colors. Works in any terminal.
+- **`badge`** — shows the joke/fact as an iTerm2 tab badge. Requires iTerm2.
+
 ## Requirements
 
 - macOS Terminal, iTerm2, or any Linux terminal supporting ANSI escape sequences
