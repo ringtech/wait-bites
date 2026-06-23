@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# set-joke.sh — fired on UserPromptSubmit
+# set-bite.sh — fired on UserPromptSubmit
 # Randomly displays a joke or fact (50/50).
 # Fetches from a random online provider with local fallback.
 # Display mode is controlled by config.sh (terminal or badge).
@@ -7,7 +7,7 @@
 set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-JOKES_FILE="$SCRIPT_DIR/../jokes.json"
+JOKES_FILE="$SCRIPT_DIR/../bites.json"
 FACTS_FILE="$SCRIPT_DIR/../facts.json"
 
 # shellcheck source=config.sh
@@ -258,7 +258,7 @@ $item"
       echo "$out"
     }
 
-    # Refresh jokes.json
+    # Refresh bites.json
     new_jokes=""
     new_jokes="$new_jokes
 $(_fetch_jokes_provider 20 0 || true)

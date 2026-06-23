@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# clear-joke.sh — fired on Stop
+# clear-bite.sh — fired on Stop
 # In badge mode: clears the iTerm2 badge. In terminal mode: no-op.
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
